@@ -3,13 +3,13 @@
 --Child tables: 15 rows
 
 INSERT INTO Users (User_Name, User_LastName, User_Email, User_Password, Created_At)
-VALUES ('Alice', 'Smith', 'alice@gmail.com', 'pass_ace123ce123', '2025-09-01 09:00:00'),
-('Bob', 'Johnson', 'bob@outlook.com', 'pass_bss_ob123', '2025-09-03 14:20:00'),
-('Candice', 'Lee', 'candice@icloud.com', 'pass_candics_cae123', '2025-09-10 11:05:00'),
+VALUES ('Alice', 'Smith', 'alice@gmail.com', 'dpassace123ce123', '2025-09-01 09:00:00'),
+('Bob', 'Johnson', 'bob@outlook.com', 'passbsob23', '2025-09-03 14:20:00'),
+('Candice', 'Lee', 'candice@icloud.com', 'Lcandicscae123', '2025-09-10 11:05:00'),
 ('David', 'Miller', 'david@gmail.com', 'david123david123', '2025-10-02 18:45:00'),
 ('Emma', 'Davis', 'emma@gmail.com', 'emma123', '2025-10-15 08:30:00');
 
-INSERT INTO Movies (Movie_Name, Movie_Genre, Movie_Release_Date, Movie_Age_Rate, Created_At)
+INSERT INTO Movies (Movie_Name, Movie_Primary_Genre, Movie_Release_Date, Movie_Age_Rate, Created_At)
 VALUES('Inception', 'Sci-Fi', '2010-07-16', 'PG-13', '2025-11-01 20:10:00'),
 ('The Dark Knight', 'Action', '2008-07-18', 'PG-13', '2025-11-20 16:00:00'),
 ('Spirited Away', 'Animation', '2001-07-20', 'PG', '2025-12-05 12:15:00'),

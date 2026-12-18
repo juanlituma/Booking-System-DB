@@ -1,0 +1,61 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table Users{
+  User_Id integer [primary key]
+  User_Name varchar(255) [not null]
+  User_LastName varchar(255) [not null]
+  User_Email varchar(255) [not null, unique]
+  User_Password varchar(255) [not null]
+  Created_At timestamp [not null]
+}
+
+Table Movies{
+  Movie_Id integer [primary key]
+  Movie_Name varchar(255) [not null]
+  Movie_Primary_Genre varchar(50) [not null]
+  Movie_Release_Date date [not null]
+  Movie_Age_Rate varchar(10) [not null] 
+  Created_At timestamp [not null]
+}
+
+Table Rooms {
+  Room_Id integer [primary key]
+  Room_Number integer [not null,unique]
+  Created_At timestamp [not null]
+}
+
+Table SeatRows{
+  SeatRow_Id integer [primary key]
+  Room_Id integer [not null,Ref: > Rooms.Room_Id]
+  SeatRow_Letter varchar(1) [not null]
+  Created_At timestamp [not null]
+}
+
+Table Seats{
+  Seat_Id integer [primary key]
+  Seat_Number integer [not null]
+  SeatRow_Id integer [not null,Ref: > SeatRows.SeatRow_Id]
+  Created_At timestamp [not null]
+} 
+
+Table Shows{
+  Show_Id integer [primary key]
+  Movie_Id integer [not null,Ref:> Movies.Movie_Id]
+  Room_Id integer [not null,Ref:> Rooms.Room_Id]
+  Show_Date datetime [not null]
+  Show_Type varchar(255) [not null]
+  Created_At timestamp [not null]
+}
+
+Table Tickets{
+  Ticket_Id integer [primary key]
+  Show_Id integer [not null,Ref: > Shows.Show_Id]
+  User_Id integer [not null,Ref: > Users.User_Id]
+  Seat_Id integer [not null,Ref: > Seats.Seat_Id]
+  Ticket_Cost decimal [not null]
+  Created_At timestamp [not null]
+}
+
+
+
